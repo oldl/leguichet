@@ -1,0 +1,30 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Le Guichet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8e7df;color:#232824;font:16px "Helvetica Neue",Arial,sans-serif;min-height:100svh;display:grid;place-items:center;padding:24px}main{width:min(100%,720px)}header,footer,.label,.controls{display:flex;align-items:center;justify-content:space-between}header{margin-bottom:20px}h1{margin:0;font-size:clamp(32px,6vw,48px);letter-spacing:-.07em;font-weight:750}header span,footer,.label{font:13px ui-monospace,monospace}.machine{position:relative;padding:clamp(24px,6vw,48px);border:1px solid #454b48;border-radius:23px;background:linear-gradient(155deg,#454b48,#303634 70%);box-shadow:inset 0 2px 1px #ffffff35,0 5px 0 #202522,0 18px 30px -12px #27332b70;color:#eeeee5}.label{letter-spacing:.12em;margin-bottom:15px;text-transform:uppercase}.lamp{display:inline-block;width:8px;height:8px;background:#b6db91;border-radius:50%;box-shadow:0 0 6px #add08e;margin-right:8px}.screen{background:#160e0e;border:7px solid #202423;border-radius:10px;box-shadow:0 1px 0 #ffffff38,inset 0 4px 14px #000;overflow:hidden}canvas{width:100%;display:block}.controls{margin-top:26px;gap:14px}button{touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;color:#21231f;border:1px solid #1d211e;border-radius:9px;padding:16px 12px;background:#dddcd1;box-shadow:0 4px 0 #151916,inset 0 1px 1px #fff8;font:650 18px Arial,sans-serif;flex:1}button:first-child{background:#ff784e;flex:1.6}button:active{transform:translateY(3px);box-shadow:0 1px 0 #151916}button:focus-visible{outline:3px solid white;outline-offset:4px}footer{margin-top:22px;color:#535a53}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:480px){body{padding:16px}.machine{padding:24px 16px}.label,header span{font-size:12px}.controls{gap:10px}}
+</style><main><header><h1>Le Guichet</h1><span>FILE D’ATTENTE</span></header><section class="machine" aria-label="Console d’appel"><div class="label"><span>Ticket appelé</span><span><i class="lamp"></i>En service</span></div><div class="screen"><canvas id="board" width="960" height="320" aria-hidden="true"></canvas></div><p class="sr" role="status" id="status"></p><div class="controls"><button id="next">Suivant</button><button id="recall">Rappel</button></div></section><footer><a style="color:inherit" href="/regie">Régie PO</a><span>Bruxelles / BE</span></footer></main>
+<script>
+const board=document.querySelector('canvas'), ctx=board.getContext('2d'), mask=document.createElement('canvas');
+mask.width=60;mask.height=20;const ink=mask.getContext('2d',{willReadFrequently:true});
+const status=document.querySelector('#status'),recall=document.querySelector('#recall');
+let ticket=41;try{const v=localStorage.getItem('guichet.ticket');if(v && /^\d{1,3}$/.test(v))ticket=Number(v)}catch{}
+const label=()=>'A '+String(ticket).padStart(3,'0');
+function draw(word=label(),offset=30,bright=true,scroll=false){
+ ink.clearRect(0,0,60,20);ink.fillStyle='#fff';ink.font='bold 17px monospace';ink.textBaseline='middle';ink.textAlign=scroll?'left':'center';ink.fillText(word,offset,10.6);
+ const pixels=ink.getImageData(0,0,60,20).data;ctx.clearRect(0,0,960,320);
+ for(let y=0;y<20;y++)for(let x=0;x<60;x++){
+ const lit=bright && pixels[(y*60+x)*4+3]>98;ctx.fillStyle=lit?'#ff583c':'#351f1e';ctx.shadowBlur=lit?8:0;ctx.shadowColor='#ff3929';ctx.beginPath();ctx.arc(x*16+8,y*16+8,5.7,0,Math.PI*2);ctx.fill()}
+}
+let timers=[],frame,hold,long=false,audio;
+function stop(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(frame)}
+function ding(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});for(const [i,hz] of [880,660].entries()){const t=audio.currentTime+i*.15,o=audio.createOscillator(),g=audio.createGain();o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.13,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.38);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.4)}}catch{}}
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function call(advance){stop();if(advance){ticket=ticket%999+1;try{localStorage.setItem('guichet.ticket',ticket)}catch{}}status.textContent=(advance?'Appel ':'Rappel ')+label();draw();ding();if(!reduced())for(const [ms,on] of [[120,false],[320,true],[520,false],[720,true]])timers.push(setTimeout(()=>draw(label(),30,on),ms))}
+function secret(){stop();long=true;const msg='LE GUICHET VOISIN EST FERME';status.textContent='Le guichet voisin est fermé';const start=performance.now();function step(now){const x=Math.floor(60-(now-start)/42);if(x< -280){draw();status.textContent=label();return}draw(msg,x,true,true);frame=requestAnimationFrame(step)}if(reduced()){const words=['GUICHET','VOISIN','FERME'];words.forEach((w,i)=>timers.push(setTimeout(()=>draw(w),i*950)));timers.push(setTimeout(()=>{draw();status.textContent=label()},2850))}else frame=requestAnimationFrame(step)}
+document.querySelector('#next').onclick=()=>call(true);
+function begin(){clearTimeout(hold);long=false;hold=setTimeout(secret,800)}
+recall.onpointerdown=e=>{recall.setPointerCapture(e.pointerId);begin()};
+recall.onpointerup=recall.onpointercancel=()=>clearTimeout(hold);
+recall.oncontextmenu=e=>e.preventDefault();
+recall.onkeydown=e=>{if(e.key===' '&&!e.repeat)begin()};recall.onkeyup=recall.onblur=()=>clearTimeout(hold);
+recall.onclick=()=>{if(!long)call(false);long=false};draw();status.textContent=label();
+</script></html>
