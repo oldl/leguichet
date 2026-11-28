@@ -1,4 +1,16 @@
 {
   "name": "Olivier",
-  "text": "Tout est P1. Bisous."
+  "text": "Tout est P1. Bisous.",
+  "roster": [
+    "Olivier",
+    "Angelouk",
+    "PY",
+    "Emilie",
+    "Greg",
+    "Sven"
+  ],
+  "onDuty": [
+    "Olivier",
+    "Angelouk"
+  ]
 }
