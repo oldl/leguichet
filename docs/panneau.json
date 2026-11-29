@@ -1,4 +1,17 @@
 {
   "name": "Olivier",
-  "text": "Tout est P1. Bisous."
+  "text": "a",
+  "roster": [
+    "Olivier",
+    "Angelouk",
+    "PY",
+    "Emilie",
+    "Greg",
+    "Sven"
+  ],
+  "onDuty": [
+    "Olivier"
+  ],
+  "mood": "🥐 PRÊT POUR LE ROLLBACK",
+  "gifId": "gKHGnB1ml0moQdjhEJ"
 }
