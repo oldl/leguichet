@@ -1,13 +1,47 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Le Guichet · Team Minitel</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#202520;background:#ecebe4;font:16px system-ui,sans-serif}header,main,footer{width:min(1050px,92%);margin:auto}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 0;border-bottom:1px solid #b6b8ab}strong{font-size:20px;letter-spacing:-1px}.mark{display:inline-block;width:16px;height:16px;background:repeating-linear-gradient(90deg,#242920 0 3px,transparent 3px 5px);margin-right:8px;vertical-align:-1px}.mono,small,label,footer{font:13px ui-monospace,monospace}a{color:inherit;text-underline-offset:4px}main{padding:clamp(30px,7vh,85px) 0 35px}h1{margin:0 0 28px;font-size:clamp(38px,7vw,76px);letter-spacing:-.075em;line-height:1}.case{padding:clamp(16px,3.6vw,42px);border-radius:16px;background:linear-gradient(145deg,#42483f,#272c28);color:#e1e5db;box-shadow:inset 0 2px 1px #64705e,0 5px #1b201d,0 14px 24px -16px #111}.case .line{margin-bottom:16px}.tag{text-transform:uppercase;letter-spacing:.12em}.panel{position:relative;background:#180e0d;border:6px solid #1d201b;border-radius:6px;overflow:hidden}.panel:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,transparent 44%,#1b100fe6 57%);background-size:5px 5px}.track{height:clamp(100px,18vw,200px);display:flex;align-items:center;overflow:hidden;color:#ff653f}.word{font:800 clamp(48px,10vw,115px)/1 ui-monospace,monospace;white-space:pre;flex:none;text-shadow:0 0 9px #ff402b66}.desk{margin-top:28px;display:grid;grid-template-columns:2fr 1fr;gap:24px}label,h2{display:block;margin:0 0 10px;font-size:15px;font-weight:650}textarea{width:100%;padding:14px;resize:vertical;min-height:83px;background:#fafaf5;border:1px solid #9b9e92;border-radius:6px;font:18px system-ui}button{background:#fffdf5;border:1px solid #aaada1;border-radius:5px;padding:10px 14px;color:inherit;font:inherit;cursor:pointer}.send{background:#fa794e;border-color:#9f472b;font-weight:700}.send:disabled{opacity:.55}.samples button{display:block;margin:0 0 6px;text-align:left;font-size:14px}.actions{margin-top:8px}.msg{font-size:14px}.off{display:none}footer{padding:18px 0;border-top:1px solid #bdc0b4}.led{display:inline-block;background:#b8d28c;height:8px;width:8px;border-radius:100%;margin-right:7px}.error{background:#ff7955}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #376990;outline-offset:2px}@media(max-width:650px){.desk{grid-template-columns:1fr}.samples button{display:inline-block}.case .line{font-size:12px}.panel:after{background-size:3px 3px}}@media(prefers-reduced-motion:reduce){.track{height:auto;min-height:130px;padding:12px}.word{white-space:normal;overflow-wrap:anywhere;max-width:100%;font-size:clamp(24px,5vw,55px)}}
-select,input{font:inherit;padding:10px;border:1px solid #93998c;border-radius:5px;max-width:100%;background:#fafaf5}.duty{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}.duty label{margin:0}.duty strong{font-size:22px}.desk{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}@media(max-width:650px){.desk{grid-template-columns:1fr}}.heading-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:25px}.heading-row h1{margin:0}.team{flex:1 1 240px;max-width:100%;text-align:right}.people{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:6px}.person{display:inline-flex;align-items:center;gap:8px;border:1px solid #b7bbb1;border-radius:8px;background:#dedfd8;color:#50554e;padding:5px 9px 5px 5px;font-weight:600;overflow-wrap:anywhere}.person.on{border-color:#7b9969;background:#e1efcf;color:#254021}.face{display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:5px;background:#cbd0c7;font:bold 15px monospace}.on .face{background:#3e6331;color:white}.person small{font-weight:bold}@media(max-width:600px){.team{flex-basis:100%;text-align:left}.people{justify-content:flex-start}}</style><header><strong><i class="mark"></i>Le Guichet</strong><span class="mono">Team Minitel</span></header><main><div class="heading-row"><h1 id="title">3615 c'est Ok?</h1><div class="team"><span class="mono">ÉQUIPE PO</span><div class="people" id="duty" role="list" aria-label="Statut des PO"></div></div></div><section class="case"><div class="line mono"><span class="tag" id="caption">Prêt pour le Rollback</span><span><i id="lamp" class="led"></i><span id="signal">Connexion…</span></span></div><div class="panel"><div class="track"><div class="word" role="status">…</div></div></div></section>
-</main><footer><span>Bruxelles / BE</span><span>Team Minitel</span></footer><script>
+*{box-sizing:border-box}body{margin:0;color:#202520;background:#ecebe4;font:16px system-ui,sans-serif}header,main,footer{width:min(1050px,92%);margin:auto}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 0;border-bottom:1px solid #b6b8ab}strong{font-size:20px;letter-spacing:-1px}.mark{display:inline-block;width:16px;height:16px;background:repeating-linear-gradient(90deg,#242920 0 3px,transparent 3px 5px);margin-right:8px;vertical-align:-1px}.mono,small,label,footer{font:13px ui-monospace,monospace}a{color:inherit;text-underline-offset:4px}main{padding:clamp(30px,7vh,85px) 0 35px}h1{margin:0 0 28px;font-size:clamp(38px,7vw,76px);letter-spacing:-.075em;line-height:1}.case{padding:clamp(16px,3.6vw,42px);border-radius:16px;background:linear-gradient(145deg,#42483f,#272c28);color:#e1e5db;box-shadow:inset 0 2px 1px #64705e,0 5px #1b201d,0 14px 24px -16px #111}.case .line{margin-bottom:16px}.tag{text-transform:uppercase;letter-spacing:.12em}.panel{position:relative;background:#180e0d;border:6px solid #1d201b;border-radius:6px;overflow:hidden}.panel:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,transparent 44%,#1b100fe6 57%);background-size:5px 5px}.track{height:clamp(100px,18vw,200px);display:flex;align-items:center;overflow:hidden;color:#ff1029}.word{font:800 clamp(48px,10vw,115px)/1 ui-monospace,monospace;white-space:pre;flex:none;text-shadow:0 0 9px #ff003b88}.desk{margin-top:28px;display:grid;grid-template-columns:2fr 1fr;gap:24px}label,h2{display:block;margin:0 0 10px;font-size:15px;font-weight:650}textarea{width:100%;padding:14px;resize:vertical;min-height:83px;background:#fafaf5;border:1px solid #9b9e92;border-radius:6px;font:18px system-ui}button{background:#fffdf5;border:1px solid #aaada1;border-radius:5px;padding:10px 14px;color:inherit;font:inherit;cursor:pointer}.send{background:#fa794e;border-color:#9f472b;font-weight:700}.send:disabled{opacity:.55}.samples button{display:block;margin:0 0 6px;text-align:left;font-size:14px}.actions{margin-top:8px}.msg{font-size:14px}.off{display:none}footer{padding:18px 0;border-top:1px solid #bdc0b4}.led{display:inline-block;background:#b8d28c;height:8px;width:8px;border-radius:100%;margin-right:7px}.error{background:#ff7955}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #376990;outline-offset:2px}@media(max-width:650px){.desk{grid-template-columns:1fr}.samples button{display:inline-block}.case .line{font-size:12px}.panel:after{background-size:3px 3px}}@media(prefers-reduced-motion:reduce){.track{height:auto;min-height:130px;padding:12px}.word{white-space:normal;overflow-wrap:anywhere;max-width:100%;font-size:clamp(24px,5vw,55px)}}
+select,input{font:inherit;padding:10px;border:1px solid #93998c;border-radius:5px;max-width:100%;background:#fafaf5}.duty{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}.duty label{margin:0}.duty strong{font-size:22px}.desk{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}@media(max-width:650px){.desk{grid-template-columns:1fr}}.heading-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:25px}.heading-row h1{margin:0}.team{flex:1 1 240px;max-width:100%;text-align:right}.people{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:6px}.person{display:inline-flex;align-items:center;gap:8px;border:1px solid #b7bbb1;border-radius:8px;background:#dedfd8;color:#50554e;padding:5px 9px 5px 5px;font-weight:600;overflow-wrap:anywhere}.person.on{border-color:#7b9969;background:#e1efcf;color:#254021}.face{display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:5px;background:#cbd0c7;font:bold 15px monospace}.on .face{background:#3e6331;color:white}.person small{font-weight:bold}@media(max-width:600px){.team{flex-basis:100%;text-align:left}.people{justify-content:flex-start}}body{min-height:100svh;display:flex;flex-direction:column;background:#edebe4}header,main{width:min(1100px,93%)}header{margin:0 auto;padding:18px 0}header .meta,.status-group,.mood-group{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.meta{justify-content:flex-end}.meta time{border-left:1px solid #bbb;padding-left:10px}.meta b,.team{border:1px solid #c4c3b7;border-radius:6px;background:#e6e4da}.meta b{padding:4px 7px;font-weight:400}main{margin:0 auto;padding:clamp(40px,8vh,88px) 0}.heading-row{align-items:center}.team{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 1 auto;padding:12px}.team>span,.mood-group>span{font:600 12px ui-monospace,monospace;letter-spacing:.06em}.team>span{color:#165e48}.people{margin:0;justify-content:flex-start}.person{font-size:14px;padding:6px 8px;border-radius:5px}.person.on{background:#1c2420;color:white;border-color:#1c2420}.face{font-size:0;width:8px;height:8px;border-radius:100%;background:#9b9d98}.on .face,.led{background:#20c58c}.on small{color:#79e8bf}.case{padding:clamp(18px,3.5vw,42px);border:1px solid #535b50}.case .line{flex-wrap:wrap;gap:12px}.mood,.live{padding:5px 9px;border-radius:5px;background:#181f1b;font:600 12px ui-monospace,monospace;letter-spacing:.045em}.mood{color:#ffc84e}.live{color:#71e4ba;border:1px solid #38775e;border-radius:16px}.live:has(.error){color:#ffc096;border-color:#9f6546}.error{background:#ff8852}.channel{color:#bec6bb}.panel:after{background-image:radial-gradient(circle,transparent 43%,#190f0edb 56%)}footer{margin:auto 0 0;width:100%;justify-content:space-between;flex-wrap:wrap;padding:22px 3.5%;gap:10px}footer div{display:flex;flex-wrap:wrap;gap:18px}footer b{font-size:14px}@media(max-width:650px){header{align-items:flex-start;gap:12px}.meta{max-width:56%;font-size:12px}.team{justify-content:flex-start;flex-wrap:wrap}.team>span{flex:none}.status-group{gap:6px}.heading-row{gap:14px}footer div{gap:8px 14px}}[hidden]{display:none!important}#chime{font:inherit;padding:4px 8px;background:#202723;color:#e3ebdf;border:1px solid #899484} .mood{overflow-wrap:anywhere}
+.gif-slot[hidden]{display:none}
+.case{--case-pad:clamp(18px,3.5vw,42px);padding:var(--case-pad)}
+.gif-slot{
+ display:block;width:clamp(100px,10vw,120px);margin:10px 0 calc(-1 * var(--case-pad) - 12px) auto;
+ position:relative;z-index:1;transform:rotate(2deg);border:3px solid #fff6dc;
+ border-radius:6px;background:#fff6dc;box-shadow:0 3px 6px #15191255
+}
+.gif-slot img{display:block;width:100%;height:auto;max-height:120px;object-fit:contain;border-radius:3px}
+.case:has(.gif-slot:not([hidden])){margin-bottom:24px}
+@media(max-width:600px){.gif-slot{width:80px}.gif-slot img{max-height:80px}}
+
+.heading-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.team{max-width:min(46vw,440px);padding:5px 7px;gap:5px;flex-direction:column;align-items:flex-end}
+.team>span{font-size:9px}.people{gap:3px;justify-content:flex-end}
+.person{padding:2px 5px;gap:4px;font-size:11px}.person small{font-size:9px}.face{width:6px;height:6px}
+@media(max-width:480px){.heading-row h1{font-size:clamp(27px,8vw,38px)}}
+</style><header><strong><i class="mark"></i>Le Guichet</strong><div class="meta mono"><span>Bruxelles / BE</span><time id="clock"></time><b id="release" hidden></b></div></header><main><div class="heading-row"><h1 id="title">3615 c’est Ok?</h1><div class="team"><span class="mono">PERMANENCE PO</span><div class="people" id="duty" role="list" aria-label="Statut des PO"></div></div></div><section class="case"><div class="line mono"><div class="mood-group"><span>HUMEUR D’ÉQUIPE</span><b class="mood">🥐 PRÊT POUR LE ROLLBACK</b></div><div class="status-group"><button type="button" id="chime" hidden>Écouter le jingle</button><span class="live"><i id="lamp" class="led"></i><span id="signal">CONNEXION…</span></span><span class="channel">Canal #prod-weekend</span></div></div><div class="panel"><div class="track"><div class="word" role="status">…</div></div></div><a class="gif-slot" hidden target="_blank" rel="noopener noreferrer"><img alt="GIF de l’équipe sur GIPHY"></a></section>
+</main><footer><b>Le Guichet</b><div><span>Term. 04-B</span><span>Baud rate: 1200 bps</span><b>Team Minitel © 2026</b></div></footer><script>
+const localPreview=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+const previewKey='guichet-preview:'+new URL('./panneau.json',location.href).pathname;
+function withPreview(data){return localPreview?{...data,...JSON.parse(localStorage.getItem(previewKey)||'{}')}:data}
+
 const el=s=>document.querySelector(s),word=el('.word'),track=el('.track');const fallback='EN ATTENTE DES NOUVELLES DE LA GARDE';let active=fallback,shown='',animation;
 function animate(){animation?.cancel();const extra=word.offsetWidth-track.clientWidth;if(extra<=0||matchMedia('(prefers-reduced-motion: reduce)').matches){word.style.margin='auto';return}word.style.margin='0';const distance=word.offsetWidth+track.clientWidth;animation=word.animate([{transform:'translateX(0)' ,offset:0},{transform:'translateX(0)',offset:.08},{transform:'translateX(-'+word.offsetWidth+'px)',offset:.08+.92*word.offsetWidth/distance},{transform:'translateX('+track.clientWidth+'px)',offset:.08+.92*word.offsetWidth/distance},{transform:'translateX(0)',offset:1}],{duration:distance/75*1000+1200,iterations:Infinity})}
 function show(str){if(str===shown)return;shown=str;word.textContent=str;animate()}
-function signal(ok){el('#signal').textContent=ok?'En ligne':'Reconnexion…';el('#lamp').classList.toggle('error',!ok)}
-async function api(){const r=await fetch('./panneau.json',{cache:'no-store'});if(!r.ok)throw Error();return r.json()}
+let shownGif='';
+function renderGif(value){
+ const id=typeof value==='string'&&/^[a-zA-Z0-9]+$/.test(value)?value:'';
+ if(id===shownGif)return;
+ shownGif=id;
+ const slot=el('.gif-slot'),img=slot.querySelector('img');
+ slot.hidden=true;
+ if(!id){img.removeAttribute('src');slot.removeAttribute('href');return}
+ slot.href='https://giphy.com/gifs/'+id;
+ img.onload=()=>{slot.hidden=shownGif!==id};
+ img.onerror=()=>{slot.hidden=true};
+ img.src='https://media.giphy.com/media/'+id+'/giphy.gif';
+}
+function signal(ok){el('#signal').textContent=ok?'EN DIRECT':'RECONNEXION…';el('#lamp').classList.toggle('error',!ok)}
+async function api(){const r=await fetch('./panneau.json',{cache:'no-store'});if(!r.ok)throw Error();return withPreview(await r.json())}
 let lastTeam='';
 function renderTeam(data){
  const on=Array.isArray(data.onDuty)?data.onDuty:[data.name].filter(Boolean);
@@ -17,8 +51,35 @@ function renderTeam(data){
  const active=on.includes(name),badge=document.createElement('span'),face=document.createElement('span'),status=document.createElement('small');
  badge.className=active?'person on':'person';badge.setAttribute('role','listitem');
  face.className='face';face.setAttribute('aria-hidden','true');face.textContent=name.split(/\s+/).map(part=>part[0]).slice(0,2).join('').toUpperCase();
- status.textContent=active?'ON':'OFF';badge.append(face,document.createTextNode(name),status);return badge;
+ badge.append(face,document.createTextNode(name));if(active){status.textContent='ON';badge.append(status)}else{badge.setAttribute('aria-label',name+' · hors permanence')}return badge;
  });el('#duty').replaceChildren(...badges);
 }
-async function refresh(){const data=await api('screen');renderTeam(data);show(data.text||fallback)}
-async function poll(){try{await refresh();signal(true)}catch{signal(false)}finally{setTimeout(poll,2200)}}window.addEventListener('resize',animate);poll();</script></html>
+const clockFormat=new Intl.DateTimeFormat('fr-BE',{timeZone:'Europe/Brussels',weekday:'long',hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
+function updateClock(){const now=new Date();el('#clock').dateTime=now.toISOString();el('#clock').textContent=clockFormat.format(now)}
+updateClock();setInterval(updateClock,15000);
+async function refresh(){const data=await api('screen');renderTeam(data);renderGif(data.gifId);el('.mood').textContent=data.mood?.trim()||'🥐 PRÊT POUR LE ROLLBACK';const version=typeof data.release==='string'?data.release.trim():'';el('#release').hidden=!version;el('#release').textContent=version?'Release '+version:'';show(data.text||fallback)}
+async function poll(){try{await refresh();signal(true)}catch{signal(false)}finally{setTimeout(poll,2200)}}window.addEventListener('resize',animate);poll();
+const chime=el('#chime');
+let audio;
+async function playChime(gesture){
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio)return;
+ try{
+  audio??=new Audio();
+  if(audio.state!=='running'&&!gesture){chime.hidden=false;return}
+  if(audio.state!=='running')await audio.resume();
+  if(audio.state!=='running'){chime.hidden=false;return}
+  const start=audio.currentTime+.03;
+  [523.25,659.25,587.33,783.99].forEach((pitch,i)=>{
+   const t=start+i*.19,osc=audio.createOscillator(),gain=audio.createGain();
+   osc.type='sine';osc.frequency.value=pitch;
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.085,t+.016);
+   gain.gain.exponentialRampToValueAtTime(.0001,t+.54);
+   osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+.56);
+   osc.onended=()=>{osc.disconnect();gain.disconnect()};
+  });
+  chime.hidden=true;
+ }catch{chime.hidden=false}
+}
+chime.onclick=()=>playChime(true);playChime(false);
+</script></html>
