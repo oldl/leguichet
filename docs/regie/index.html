@@ -17,7 +17,7 @@ select,input{font:inherit;padding:10px;border:1px solid #93998c;border-radius:5p
 #gif-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;max-height:300px;overflow:auto}
 #gif-results button{padding:2px}#gif-results img{width:100%;height:76px;object-fit:contain;display:block}
 #gif-results [aria-pressed=true]{outline:3px solid #327250;outline-offset:-3px}
-</style><header><strong><i class="mark"></i>Le Guichet</strong><span class="mono">Team Minitel</span></header><main><h1 id="title">La régie.</h1><details style="margin-bottom:24px"><summary>Accès de publication GitHub</summary><p>Pour publier, utilise un jeton personnel limité à oldl/leguichet avec Contents en lecture et écriture. Il reste en mémoire dans cet onglet.</p><label for="credential">Jeton GitHub</label><input id="credential" type="password" autocomplete="off" spellcheck="false"></details><form id="mood-form" class="duty"><label for="mood-value">Humeur d’équipe</label><input id="mood-value" maxlength="64" required><button id="save-mood" disabled>Enregistrer l’humeur</button><small id="mood-note" role="status"></small></form><form id="assign" class="duty"><fieldset><legend>PO de garde</legend><div class="roster-edit" id="po"></div></fieldset><input id="name" maxlength="60" placeholder="Prénom du PO" aria-label="Nouveau membre de l’équipe"><button type="button" id="add">Ajouter un PO</button><button id="save" disabled>Valider la garde</button><small id="notice" role="status"></small></form><section class="case"><div class="line mono"><span class="tag" id="caption">Aperçu LED</span><span><i id="lamp" class="led"></i><span id="signal">Connexion…</span></span></div><div class="panel"><div class="track"><div class="word" role="status">…</div></div></div><a class="gif-slot" hidden target="_blank" rel="noopener noreferrer"><img alt="GIF de l’équipe sur GIPHY"></a></section>
+#save-toast{position:fixed;z-index:10;right:16px;bottom:max(16px,env(safe-area-inset-bottom));max-width:calc(100vw - 32px);padding:12px 16px;border-radius:8px;background:#202922;color:white;border-left:4px solid #36d398;box-shadow:0 5px 18px #0003;pointer-events:none;font:600 14px system-ui}#save-toast:empty{opacity:0}</style><header><strong><i class="mark"></i>Le Guichet</strong><span class="mono">Team Minitel</span></header><main><h1 id="title">La régie.</h1><details style="margin-bottom:24px"><summary>Accès de publication GitHub</summary><p>Pour publier, utilise un jeton personnel limité à oldl/leguichet avec Contents en lecture et écriture. Il reste en mémoire dans cet onglet.</p><label for="credential">Jeton GitHub</label><input id="credential" type="password" autocomplete="off" spellcheck="false"></details><form id="mood-form" class="duty"><label for="mood-value">Humeur d’équipe</label><input id="mood-value" maxlength="64" required><button id="save-mood" disabled>Enregistrer l’humeur</button><small id="mood-note" role="status"></small></form><form id="assign" class="duty"><fieldset><legend>PO de garde</legend><div class="roster-edit" id="po"></div></fieldset><input id="name" maxlength="60" placeholder="Prénom du PO" aria-label="Nouveau membre de l’équipe"><button type="button" id="add">Ajouter un PO</button><button id="save" disabled>Valider la garde</button><small id="notice" role="status"></small></form><section class="case"><div class="line mono"><span class="tag" id="caption">Aperçu LED</span><span><i id="lamp" class="led"></i><span id="signal">Connexion…</span></span></div><div class="panel"><div class="track"><div class="word" role="status">…</div></div></div><a class="gif-slot" hidden target="_blank" rel="noopener noreferrer"><img alt="GIF de l’équipe sur GIPHY"></a></section>
 <section class="gif-picker" aria-label="Sélection GIPHY">
 <form id="gif-search"><label for="gif-query">Rechercher un GIF</label>
 <input type="search" id="gif-query" required placeholder="Ex. lundi matin"><button>Rechercher</button></form>
@@ -28,7 +28,7 @@ select,input{font:inherit;padding:10px;border:1px solid #93998c;border-radius:5p
 <label for="gif-link">GIF sous le panneau</label>
 <input id="gif-link" type="url" placeholder="Coller le lien GIPHY"><button id="gif-save" disabled>Diffuser le GIF</button>
 <button type="button" id="gif-clear" disabled>Retirer</button><small id="gif-note" role="status"></small></form>
-<section class="desk" id="desk"><form><label for="draft">Message à l’équipe</label><textarea id="draft" maxlength="160" placeholder="Quel parcours as-tu testé ? Quel résultat ou quel coup de main à signaler ?"></textarea><div class="line actions"><small id="count">0 / 160</small><button class="send" disabled>Diffuser</button></div><p class="msg" id="feedback" role="status"></p></form><aside class="samples"><h2>Messages à adapter</h2><button>Café servi, tests lancés. Je vous fais signe après le premier tour.</button><button>Un parcours coince. Un deuxième PO pour refaire le test avec moi ?</button><button>Dernier test au vert. Je passe la main, les croissants m’attendent.</button></aside></section></main><footer><span>Bruxelles / BE</span><a href="../" target="_blank">Ouvrir le panneau</a></footer><script>
+<section class="desk" id="desk"><form><label for="draft">Message à l’équipe</label><textarea id="draft" maxlength="160" placeholder="Quel parcours as-tu testé ? Quel résultat ou quel coup de main à signaler ?"></textarea><div class="line actions"><small id="count">0 / 160</small><button class="send" disabled>Diffuser</button></div><p class="msg" id="feedback" role="status"></p></form><aside class="samples"><h2>Messages à adapter</h2><button>Café servi, tests lancés. Je vous fais signe après le premier tour.</button><button>Un parcours coince. Un deuxième PO pour refaire le test avec moi ?</button><button>Dernier test au vert. Je passe la main, les croissants m’attendent.</button></aside></section></main><footer><span>Bruxelles / BE</span><a href="../" target="_blank">Ouvrir le panneau</a></footer><div id="save-toast" role="status" aria-atomic="true"></div><script>
 const localPreview=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 const previewKey='guichet-preview:'+new URL('../panneau.json',location.href).pathname;
 function withPreview(data){return localPreview?{...data,...JSON.parse(localStorage.getItem(previewKey)||'{}')}:data}
@@ -80,16 +80,23 @@ function options(data){po.replaceChildren();for(const name of data.names){const 
 function selection(){const boxes=[...po.querySelectorAll('input')];return {names:boxes.map(b=>b.value),on:boxes.filter(b=>b.checked).map(b=>b.value)}}
 function edit(){el('#count').textContent=draft.value.length+' / 160';send.disabled=busy||!draft.value.trim();show(draft.value.trim()||active)}
 el('#add').onclick=()=>{const name=nameField.value.trim();if(!name||!loaded)return;const data=selection();if(!data.names.some(n=>n.toLowerCase()===name.toLowerCase()))data.names.push(name);options(data);nameField.value='';el('#notice').textContent='Valide la garde pour enregistrer l’équipe.'};
-el('#assign').onsubmit=async e=>{e.preventDefault();if(!loaded)return;const {names,on}=selection();el('#save').disabled=true;try{options(await api('duty',{roster:names,onDuty:on,name:on[0]||''}));el('#notice').textContent=saved}catch(e){el('#notice').textContent=e.message}finally{el('#save').disabled=false}};
+el('#assign').onsubmit=async e=>{e.preventDefault();if(!loaded)return;const {names,on}=selection();el('#save').disabled=true;try{options(await api('duty',{roster:names,onDuty:on,name:on[0]||''}));confirmSave(el('#notice'),'Garde mise à jour')}catch(e){el('#notice').textContent=e.message}finally{el('#save').disabled=false}};
 draft.oninput=()=>{el('#feedback').textContent='';edit()};document.querySelectorAll('.samples button').forEach(b=>b.onclick=()=>{draft.value=b.textContent;draft.oninput();draft.focus()});
-el('#desk form').onsubmit=async e=>{e.preventDefault();if(busy||!draft.value.trim())return;busy=true;edit();try{active=(await api('message',{text:draft.value.trim()})).text;el('#feedback').textContent=saved}catch(e){el('#feedback').textContent=e.message}finally{busy=false;edit()}};
-const saved=localPreview?'Enregistré dans cet aperçu local.':'Enregistré. Publication GitHub Pages en cours.';
+el('#desk form').onsubmit=async e=>{e.preventDefault();if(busy||!draft.value.trim())return;busy=true;edit();try{active=(await api('message',{text:draft.value.trim()})).text;confirmSave(el('#feedback'),'Message envoyé')}catch(e){el('#feedback').textContent=e.message}finally{busy=false;edit()}};
+let toastTimer;
+function confirmSave(note,message){
+ note.textContent='';
+ const toast=el('#save-toast');
+ clearTimeout(toastTimer);
+ toast.textContent=message+(localPreview?' · Aperçu local':' · Publication en cours');
+ toastTimer=setTimeout(()=>{toast.textContent=''},4500);
+}
 if(localPreview)el('details').hidden=true;
 el('#mood-form').onsubmit=async e=>{
  e.preventDefault();const field=el('#mood-value'),save=el('#save-mood'),mood=field.value.trim();
  if(!mood){field.focus();return}
  save.disabled=true;
- try{await api('mood',{mood});el('#mood-note').textContent=saved}
+ try{await api('mood',{mood});confirmSave(el('#mood-note'),'Humeur enregistrée')}
  catch(error){el('#mood-note').textContent=error.message}
  finally{save.disabled=false}
 };
@@ -106,7 +113,7 @@ const gifField=el('#gif-link'),gifNote=el('#gif-note');
 async function saveGif(id){
  const buttons=[el('#gif-save'),el('#gif-clear')];
  buttons.forEach(b=>b.disabled=true);
- try{await api('gif',{gifId:id});renderGif(id);gifField.value=id?'https://giphy.com/embed/'+id:'';gifNote.textContent=saved}
+ try{await api('gif',{gifId:id});renderGif(id);gifField.value=id?'https://giphy.com/embed/'+id:'';confirmSave(gifNote,id?'GIF enregistré':'GIF retiré')}
  catch(error){gifNote.textContent=error.message}
  finally{buttons.forEach(b=>b.disabled=false)}
 }
