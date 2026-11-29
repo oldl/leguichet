@@ -8,13 +8,15 @@ select,input{font:inherit;padding:10px;border:1px solid #93998c;border-radius:5p
 #gif-dialog::backdrop{background:rgb(12 16 14 / .78)}
 #gif-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain}
 #gif-dialog button{position:absolute;right:0;bottom:calc(100% + 8px)}
-.heading-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.heading-row{display:flex;justify-content:flex-start;align-items:center;flex-wrap:nowrap;gap:clamp(12px,2vw,26px)}
+.case .people{margin-left:auto;max-width:100%}
+footer .channel{color:#50554e}
 .team{max-width:min(46vw,440px);padding:0;gap:8px;flex-flow:row nowrap;align-items:center;background:transparent;border:0}
 .team>span{font-size:9px}.people{gap:3px;justify-content:flex-end}
 .person{padding:2px 5px;gap:4px;font-size:11px}.person small{font-size:9px}.face{width:6px;height:6px}
 @media(max-width:480px){.heading-row h1{font-size:clamp(27px,8vw,38px)}}
-</style><header><strong><i class="mark"></i>Le Guichet</strong><div class="meta mono"><span>Bruxelles / BE</span><time id="clock"></time><b id="release" hidden></b></div></header><main><div class="heading-row"><h1 id="title">3615 c’est Ok?</h1><div class="team"><button type="button" class="gif-thumb" aria-label="Lire le GIF de l’équipe" aria-haspopup="dialog" hidden><img alt=""></button><div class="people" id="duty" role="list" aria-label="Statut des PO"></div></div></div><section class="case"><div class="line mono"><div class="mood-group"><span>HUMEUR D’ÉQUIPE</span><b class="mood">🥐 PRÊT POUR LE ROLLBACK</b></div><div class="status-group"><button type="button" id="chime" hidden>Écouter le jingle</button><span class="live"><i id="lamp" class="led"></i><span id="signal">CONNEXION…</span></span><span class="channel">Canal #prod-weekend</span></div></div><div class="panel"><div class="track"><div class="word" role="status">…</div></div></div></section>
-</main><dialog id="gif-dialog" aria-label="GIF de l’équipe"><button type="button" autofocus>Fermer</button><img alt="GIF animé de l’équipe"></dialog><footer><b>Le Guichet</b><div><span>Term. 04-B</span><span>Baud rate: 1200 bps</span><b>Team Minitel © 2026</b></div></footer><script>
+</style><header><strong><i class="mark"></i>Le Guichet</strong><div class="meta mono"><span>Bruxelles / BE</span><time id="clock"></time><b id="release" hidden></b></div></header><main><div class="heading-row"><h1 id="title">3615 c’est Ok?</h1><button type="button" class="gif-thumb" aria-label="Lire le GIF de l’équipe" aria-haspopup="dialog" hidden><img alt=""></button></div><section class="case"><div class="line mono"><div class="mood-group"><span>HUMEUR D’ÉQUIPE</span><b class="mood">🥐 PRÊT POUR LE ROLLBACK</b></div><div class="people" id="duty" role="list" aria-label="Statut des PO"></div></div><div class="panel"><div class="track"><div class="word" role="status">…</div></div></div></section>
+</main><dialog id="gif-dialog" aria-label="GIF de l’équipe"><button type="button" autofocus>Fermer</button><img alt="GIF animé de l’équipe"></dialog><footer><b>Le Guichet</b><div class="status-group"><button type="button" id="chime" hidden>Écouter le jingle</button><span class="live"><i id="lamp" class="led"></i><span id="signal">CONNEXION…</span></span><span class="channel">Canal #prod-weekend</span></div><div><span>Term. 04-B</span><span>Baud rate: 1200 bps</span><b>Team Minitel © 2026</b></div></footer><script>
 const localPreview=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 const previewKey='guichet-preview:'+new URL('./panneau.json',location.href).pathname;
 function withPreview(data){return localPreview?{...data,...JSON.parse(localStorage.getItem(previewKey)||'{}')}:data}
